@@ -5,6 +5,9 @@ catalog:
     vite-plus: 1.7.0
 overrides:
     vite@*: "catalog:"
+    # openapi-ts pins vulnerable releases
+    "@hey-api/shared>cross-spawn": ^7.1.1
+    "@hey-api/json-schema-ref-parser>js-yaml": ^4.3.2
 peerDependencyRules:
     allowAny:
         - vite
