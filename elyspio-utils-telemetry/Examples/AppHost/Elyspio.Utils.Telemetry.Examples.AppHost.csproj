@@ -5,6 +5,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<!-- Transitive (Aspire.Hosting brings 18.1.0): pinned for CVE-2026-142212. -->
+		<PackageReference Include="YamlDotNet" Version="18.1.2" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\WebApi\Elyspio.Utils.Telemetry.Examples.WebApi.csproj" />
 	</ItemGroup>
 
