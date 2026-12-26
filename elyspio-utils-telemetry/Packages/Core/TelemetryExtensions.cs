@@ -7,6 +7,7 @@ using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 using Serilog;
+using Serilog.Configuration;
 using Serilog.Sinks.OpenTelemetry;
 
 namespace Elyspio.Utils.Telemetry;
@@ -82,7 +83,8 @@ public static class TelemetryExtensions
 				.WriteTo.Console(outputTemplate: options.ConsoleTemplate, formatProvider: System.Globalization.CultureInfo.InvariantCulture);
 
 			// Same keys as the SDK (endpoint, protocol, headers, service name, resource attributes), from IConfiguration.
-			if (exportEnabled) logger.WriteTo.OpenTelemetry(_ => { }, key => configuration[key]);
+			if (exportEnabled)
+				logger.WriteTo.Sink(new TimeLimitedSink(LoggerSinkConfiguration.CreateSink(to => to.OpenTelemetry(_ => { }, key => configuration[key]))));
 		});
 
 		if (!exportEnabled) return builder;
